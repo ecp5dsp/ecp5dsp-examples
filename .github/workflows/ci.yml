@@ -1,0 +1,41 @@
+name: ci
+
+on: [push, pull_request]
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pdm-project/setup-pdm@v4
+        with:
+          python-version: "3.14"
+      - run: pdm install
+
+      - run: pdm run test
+
+      - run: |
+          curl -sSfL https://github.com/ecp5dsp/ecp5dsp-build/releases/download/v0.1.0/ecp5dsp-linux-x64.tar.gz \
+            | tar xz -C "$RUNNER_TEMP"
+          echo "ECP5DSP_TOOLCHAIN=$RUNNER_TEMP/ecp5dsp-linux-x64" >> "$GITHUB_ENV"
+
+      - run: |
+          for core in fir18 fft18 mul36 shift32; do
+            pdm run $core --build
+          done
+
+      - run: |
+          {
+            echo '```'
+            for impl in hw sim; do
+              pdm run fir18 --order 1024 --area --impl $impl
+              pdm run fft18 --area --impl $impl
+              pdm run mul36 --area --impl $impl
+              pdm run shift32 --area --impl $impl
+            done
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

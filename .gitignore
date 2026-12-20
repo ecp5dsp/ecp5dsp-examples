@@ -1,0 +1,7 @@
+build/
+__pycache__/
+*.egg-info/
+.pdm-python
+pdm.lock
+.venv/
+.pytest_cache/

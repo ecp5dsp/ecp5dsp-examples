@@ -1,0 +1,30 @@
+[project]
+name = "ecp5dsp-examples"
+version = "0.0.0"
+description = "Some examples of using entire ECP5 DSP tiles (not just the MULT18X18D parts) for DSP gateware."
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "amaranth==0.5.8",
+    "amaranth-boards @ git+https://github.com/amaranth-lang/amaranth-boards@main",
+    "scipy>=1.9.3",
+    "pyserial>=3.5",
+]
+
+[tool.pdm]
+distribution = false
+
+[tool.pdm.scripts]
+fir18 = {cmd = "python src/top/main.py fir18"}
+fft18 = {cmd = "python src/top/main.py fft18"}
+mul36 = {cmd = "python src/top/main.py mul36"}
+shift32 = {cmd = "python src/top/main.py shift32"}
+test = {cmd = "pytest"}
+
+[tool.pdm.dev-dependencies]
+test = [
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
