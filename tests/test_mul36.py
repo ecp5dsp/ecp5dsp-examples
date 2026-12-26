@@ -3,7 +3,7 @@ import random
 import pytest
 from amaranth.sim import Simulator
 
-from dsp.mul36 import Mul36
+from ecp5dsp.dsp.mul36 import Mul36
 
 
 def operands(n, seed=1):

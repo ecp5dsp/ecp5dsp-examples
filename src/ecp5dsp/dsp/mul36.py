@@ -4,7 +4,7 @@ from amaranth import *
 from amaranth.lib import wiring
 from amaranth.lib.wiring import In, Out
 
-from model import AMux, BMux, CMux, DSPHalf, Operation
+from ..model import AMux, BMux, CMux, DSPHalf, Operation
 
 __all__ = ["Mul36"]
 

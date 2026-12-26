@@ -23,13 +23,13 @@ For common DSP operations, using all the macros in a DSP tile can save 50% area 
 
 ## What's in the repo
 
-- `src/model/`: Bit and cycle-accurate models of the macros inside a DSP tile.
+- `src/ecp5dsp/model/`: Bit and cycle-accurate models of the macros inside a DSP tile.
   - These were obtained by fuzzing the hardware, and were used to create the following cores.
   - The models are useful for understanding exactly what can be offloaded to a DSP tile
-- `FIR18`: FIR filter, 16-bit samples, 18-bit taps, using half a DSP tile. (~250 clocks/sample at 1024 taps)
-- `FFT18`: radix-2 FFT, 16-bit samples, using half a DSP tile (~25 clocks/sample at 1024 points)
-- `Mul36`: combinational 36x36 multiplier using 1 DSP tile (needs no fabric at all!)
-- `Shift32`: combinational 32-bit barrel shifter on one dsp tile
+- `src/ecp5dsp/dsp/fir`: FIR filter, 16-bit samples, 18-bit taps, using half a DSP tile. (~250 clocks/sample at 1024 taps)
+- `src/ecp5dsp/dsp/fft18`: radix-2 FFT, 16-bit samples, using half a DSP tile (~25 clocks/sample at 1024 points)
+- `src/ecp5dsp/dsp/mul36`: combinational 36x36 multiplier using 1 DSP tile (needs no fabric at all!)
+- `src/ecp5dsp/dsp/shift32`: combinational 32-bit barrel shifter on one dsp tile
 
 
 ## Testing

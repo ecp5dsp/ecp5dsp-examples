@@ -7,9 +7,9 @@ from amaranth.lib import data, memory, stream, wiring
 from amaranth.lib.wiring import In, Out
 from amaranth.utils import exact_log2
 
-from lib import fixed
-from model import (REG, AMux, Alu54Config, BMux, CMux, DSPHalf, DSPHalfConfig, Feedback,
-                   MultiplierConfig, Operation, PreAdderConfig, PreSourceB, Stage, Symmetry)
+from ..lib import fixed
+from ..model import (REG, AMux, Alu54Config, BMux, CMux, DSPHalf, DSPHalfConfig, Feedback,
+                     MultiplierConfig, Operation, PreAdderConfig, PreSourceB, Stage, Symmetry)
 
 __all__ = ["FFT18"]
 

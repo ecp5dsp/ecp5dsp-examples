@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 from scipy import signal
 
-from dsp.fir import FIR18
+from ecp5dsp.dsp.fir import FIR18
 from streams import run_stream
 
 CASES = {

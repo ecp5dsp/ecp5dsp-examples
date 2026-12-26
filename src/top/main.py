@@ -9,10 +9,10 @@ from math import lcm
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
-from dsp.fft18 import FFT18
-from dsp.fir import FIR18
-from dsp.mul36 import Mul36
-from dsp.shift32 import Shift32
+from ecp5dsp.dsp.fft18 import FFT18
+from ecp5dsp.dsp.fir import FIR18
+from ecp5dsp.dsp.mul36 import Mul36
+from ecp5dsp.dsp.shift32 import Shift32
 
 
 def fir_options(p):

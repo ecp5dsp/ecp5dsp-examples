@@ -2,7 +2,7 @@ import random
 
 from amaranth.sim import Simulator
 
-from dsp.shift32 import Shift32
+from ecp5dsp.dsp.shift32 import Shift32
 
 M = (1 << 32) - 1
 OPERATIONS = [(1, 0), (0, 0), (0, 1), (1, 1)]

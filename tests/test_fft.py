@@ -5,8 +5,8 @@ import pytest
 from amaranth import *
 from amaranth.sim import Simulator
 
-from dsp.fft18 import FFT18
-from lib import fixed
+from ecp5dsp.dsp.fft18 import FFT18
+from ecp5dsp.lib import fixed
 
 SZ = 16
 A = 0.9

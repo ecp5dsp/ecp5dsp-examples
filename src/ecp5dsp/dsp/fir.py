@@ -6,10 +6,10 @@ from amaranth.lib.wiring import In, Out
 from amaranth.utils import ceil_log2, exact_log2
 from scipy import signal
 
-from lib import fixed
-from model import (REG, Alu54Config, AMux, BMux, CMux, DSPHalf, DSPHalfConfig, Feedback,
-                   MultiplierConfig, Operation, PreAdderConfig, PreSourceB, SourceB, Stage,
-                   Symmetry)
+from ..lib import fixed
+from ..model import (REG, Alu54Config, AMux, BMux, CMux, DSPHalf, DSPHalfConfig, Feedback,
+                     MultiplierConfig, Operation, PreAdderConfig, PreSourceB, SourceB, Stage,
+                     Symmetry)
 
 __all__ = ["FIR18"]
 

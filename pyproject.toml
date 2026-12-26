@@ -1,17 +1,25 @@
 [project]
-name = "ecp5dsp-examples"
+name = "ecp5dsp"
 version = "0.0.0"
-description = "Some examples of using entire ECP5 DSP tiles (not just the MULT18X18D parts) for DSP gateware."
+description = "Some infra for using ECP5 DSP tiles more efficiently"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.15"
 dependencies = [
     "amaranth==0.5.8",
-    "amaranth-boards @ git+https://github.com/amaranth-lang/amaranth-boards@main",
     "scipy>=1.9.3",
-    "pyserial>=3.5",
 ]
 
+[build-system]
+requires = ["pdm-backend>=2.4"]
+build-backend = "pdm.backend"
+
 [tool.pdm]
-distribution = false
+distribution = true
+
+[tool.pdm.build]
+package-dir = "src"
+includes = ["src/ecp5dsp"]
 
 [tool.pdm.scripts]
 fir18 = {cmd = "python src/top/main.py fir18"}
@@ -21,6 +29,10 @@ shift32 = {cmd = "python src/top/main.py shift32"}
 test = {cmd = "pytest"}
 
 [tool.pdm.dev-dependencies]
+top = [
+    "amaranth-boards @ git+https://github.com/amaranth-lang/amaranth-boards@main",
+    "pyserial>=3.5",
+]
 test = [
     "pytest",
 ]

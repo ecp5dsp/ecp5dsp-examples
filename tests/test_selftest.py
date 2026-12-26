@@ -1,7 +1,7 @@
 from amaranth.lib import io
 from amaranth.sim import Simulator
 
-from dsp.fir import FIR18
+from ecp5dsp.dsp.fir import FIR18
 from top.selftest import MAGIC, Frames, UartTx, reference
 
 
